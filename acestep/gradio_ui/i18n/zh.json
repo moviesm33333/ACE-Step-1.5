@@ -4,6 +4,7 @@
     "subtitle": "推动开源音乐生成的边界"
   },
   "dataset": {
+    "tab_title": "数据集",
     "title": "📊 数据集浏览器",
     "dataset_label": "数据集",
     "dataset_info": "选择要浏览的数据集",
@@ -59,6 +60,7 @@
     "language_info": "选择界面语言"
   },
   "generation": {
+    "tab_title": "生成",
     "required_inputs": "📝 必需输入",
     "task_type_label": "任务类型",
     "task_type_info": "选择生成的任务类型",
@@ -177,6 +179,7 @@
     "caption_rewrite_label": "描述重写"
   },
   "results": {
+    "tab_title": "结果",
     "title": "🎵 结果",
     "generated_music": "🎵 生成的音乐(样本 {n})",
     "send_to_src_btn": "🔗 发送到源音频",

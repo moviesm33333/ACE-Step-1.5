@@ -4,6 +4,7 @@
     "subtitle": "Pushing the Boundaries of Open-Source Music Generation"
   },
   "dataset": {
+    "tab_title": "Datasets",
     "title": "📊 Dataset Explorer",
     "dataset_label": "Dataset",
     "dataset_info": "Choose dataset to explore",
@@ -59,6 +60,7 @@
     "language_info": "Select interface language"
   },
   "generation": {
+    "tab_title": "Generation",
     "required_inputs": "📝 Required Inputs",
     "task_type_label": "Task Type",
     "task_type_info": "Select the task type for generation",
@@ -177,6 +179,7 @@
     "caption_rewrite_label": "CaptionRewrite"
   },
   "results": {
+    "tab_title": "Results",
     "title": "🎵 Results",
     "generated_music": "🎵 Generated Music (Sample {n})",
     "send_to_src_btn": "🔗 Send To Src Audio",

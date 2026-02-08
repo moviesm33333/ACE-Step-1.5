@@ -8,6 +8,7 @@ from acestep.gradio_ui.interfaces.dataset import create_dataset_section
 from acestep.gradio_ui.interfaces.generation import create_generation_section
 from acestep.gradio_ui.interfaces.result import create_results_section
 from acestep.gradio_ui.interfaces.training import create_training_section
+from acestep.gradio_ui.interfaces.settings import create_settings_section
 from acestep.gradio_ui.events import setup_event_handlers, setup_training_event_handlers
 
 
@@ -64,30 +65,40 @@ def create_gradio_interface(dit_handler, llm_handler, dataset_handler, init_para
         }
         """,
     ) as demo:
-        
+
         gr.HTML(f"""
         <div class="main-header">
             <h1>{t("app.title")}</h1>
             <p>{t("app.subtitle")}</p>
         </div>
         """)
-        
-        # Dataset Explorer Section
-        dataset_section = create_dataset_section(dataset_handler)
-        
-        # Generation Section (pass init_params and language to support pre-initialization)
-        generation_section = create_generation_section(dit_handler, llm_handler, init_params=init_params, language=language)
-        
-        # Results Section
-        results_section = create_results_section(dit_handler)
-        
-        # Training Section (LoRA training and dataset builder)
-        # Pass init_params to support hiding in service mode
-        training_section = create_training_section(dit_handler, llm_handler, init_params=init_params)
-        
+
+        # Create tabbed interface
+        with gr.Tabs():
+            # 🎵 Generation Tab
+            with gr.Tab("🎵 " + t("generation.tab_title", default="Generation")):
+                generation_section = create_generation_section(dit_handler, llm_handler, init_params=init_params, language=language)
+
+            # 📊 Results Tab
+            with gr.Tab("📊 " + t("results.tab_title", default="Results")):
+                results_section = create_results_section(dit_handler)
+
+            # 🎓 Training Tab
+            training_section = create_training_section(dit_handler, llm_handler, init_params=init_params)
+
+            # 📁 Datasets Tab
+            with gr.Tab("📁 " + t("datasets.tab_title", default="Datasets"), visible=False):
+                dataset_section = create_dataset_section(dataset_handler)
+
+            # ⚙️ Settings Tab
+            settings_section = create_settings_section(dit_handler, llm_handler, init_params=init_params, language=language)
+
         # Connect event handlers
+        # Merge settings_section into generation_section for backward compatibility
+        generation_section.update(settings_section)
+
         setup_event_handlers(demo, dit_handler, llm_handler, dataset_handler, dataset_section, generation_section, results_section)
-        
+
         # Connect training event handlers
         setup_training_event_handlers(demo, dit_handler, llm_handler, training_section)
     

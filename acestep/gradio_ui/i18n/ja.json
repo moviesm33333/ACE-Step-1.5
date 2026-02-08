@@ -4,6 +4,7 @@
     "subtitle": "オープンソース音楽生成の限界を押し広げる"
   },
   "dataset": {
+    "tab_title": "データセット",
     "title": "📊 データセットエクスプローラー",
     "dataset_label": "データセット",
     "dataset_info": "探索するデータセットを選択",
@@ -59,6 +60,7 @@
     "language_info": "インターフェース言語を選択"
   },
   "generation": {
+    "tab_title": "生成",
     "required_inputs": "📝 必須入力",
     "task_type_label": "タスクタイプ",
     "task_type_info": "生成のタスクタイプを選択",
@@ -177,6 +179,7 @@
     "caption_rewrite_label": "キャプション書き換え"
   },
   "results": {
+    "tab_title": "結果",
     "title": "🎵 結果",
     "generated_music": "🎵 生成された音楽(サンプル {n})",
     "send_to_src_btn": "🔗 ソースオーディオに送信",
